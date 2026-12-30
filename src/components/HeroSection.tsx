@@ -11,9 +11,9 @@ interface HeroSectionProps {
 
 const BASE_STAGE_RATIO = 0.65; // 0.00..0.65 runs Intro -> Sobre mí -> Split Doors; 0.65..1.00 steps through folders
 
-const ABOUT_PHOTO = '/assets/aistudio/Gemini_Generated_Image_e79a1d5669b67fcc_50c4eefc.jpeg';
+const ABOUT_PHOTO = '/assets/aistudio/Gemini_Generated_Image_e79a1d5669b67fcc_50c4eefc.webp';
 const ABOUT_VIDEO = '/assets/aistudio/Animate_background_and_hair_loop_c23c9548_b6ae97bf.mp4';
-const HERO_REVEAL_PORTRAIT = '/assets/aistudio/Gemini_Generated_Image_b090ae44a694331e_f1846854.jpeg';
+const HERO_REVEAL_PORTRAIT = '/assets/aistudio/Gemini_Generated_Image_b090ae44a694331e_f1846854.webp';
 
 const MANIFESTO_LINES = [
   'UN INGENIERO MULTIMEDIA QUE NO SOLO',
@@ -629,7 +629,7 @@ export function HeroSection({ onNotify }: HeroSectionProps) {
                 loop
                 muted
                 playsInline
-                preload="auto"
+                preload="metadata"
                 disablePictureInPicture
                 onError={() => setAboutImgError(true)}
                 className="relative w-full h-full object-cover object-center will-change-transform"

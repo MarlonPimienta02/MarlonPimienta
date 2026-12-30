@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { forwardRef, lazy, Suspense, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
@@ -17,8 +17,11 @@ import GlassFolder, {
 } from '@/components/ui/glass-folder-cards';
 import { PROJECTS, type ProjectItem } from '../data/portfolioData';
 import { DiagonalBentoMarquee } from './DiagonalBentoMarquee';
-import { Interactive3DCanvas } from './Interactive3DCanvas';
 import { ProjectImageCarousel } from './ProjectImageCarousel';
+
+const Interactive3DCanvas = lazy(() =>
+  import('./Interactive3DCanvas').then((m) => ({ default: m.Interactive3DCanvas })),
+);
 
 const LILAC_STREAK_ART: ArtRecipe = {
   style: 'streak',
@@ -559,9 +562,21 @@ export const ProjectsSection = forwardRef<ProjectsSectionHandle, ProjectsSection
       );
     }
 
-    // 3. Interactive Three.js Canvas
+    // 3. Interactive Three.js Canvas (lazy-loaded so Three.js never bloats initial load)
     if (project.is3D) {
-      return <Interactive3DCanvas className="w-full h-[54vh] min-h-[340px] max-h-[620px]" />;
+      return (
+        <Suspense
+          fallback={
+            <div className="w-full h-[54vh] min-h-[340px] max-h-[620px] bg-[#0E0E10] flex items-center justify-center">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C4B5FD]">
+                Cargando escena 3D…
+              </span>
+            </div>
+          }
+        >
+          <Interactive3DCanvas className="w-full h-[54vh] min-h-[340px] max-h-[620px]" />
+        </Suspense>
+      );
     }
 
     // 3b. Interactive Multi-Image Carousel
