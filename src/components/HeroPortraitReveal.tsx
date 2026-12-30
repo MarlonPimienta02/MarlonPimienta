@@ -215,7 +215,7 @@ function createPreMaskedCanvas(
  * right shoulder flush to the viewport edge across mobile, tablet, and desktop.
  */
 const PORTRAIT_FRAME_CLASS =
-  'absolute bottom-0 sm:-bottom-[6svh] lg:-bottom-[13svh] left-1/2 sm:left-[58%] lg:left-[60%] -translate-x-[72%] h-[68svh] sm:h-[94svh] lg:h-[118svh] w-auto max-w-none select-none pointer-events-none';
+  'absolute bottom-[5lvh] sm:-bottom-[6svh] lg:-bottom-[13svh] left-1/2 sm:left-[58%] lg:left-[60%] -translate-x-[72%] h-[72lvh] sm:h-[94svh] lg:h-[118svh] w-auto max-w-none select-none pointer-events-none';
 
 export function HeroPortraitReveal({
   baseSrc,
