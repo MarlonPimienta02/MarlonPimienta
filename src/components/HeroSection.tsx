@@ -101,11 +101,13 @@ export function HeroSection({ onNotify }: HeroSectionProps) {
       const darkDomeY = 93 - heroP * 148;
       const portraitY = heroP * 24;
 
+      const vhUnit = window.innerWidth < 640 ? 'lvh' : 'svh';
+
       if (lilacRef.current) {
-        lilacRef.current.style.transform = `translate3d(-50%, ${lilacY.toFixed(3)}svh, 0)`;
+        lilacRef.current.style.transform = `translate3d(-50%, ${lilacY.toFixed(3)}${vhUnit}, 0)`;
       }
       if (darkDomeRef.current) {
-        darkDomeRef.current.style.transform = `translate3d(-50%, ${darkDomeY.toFixed(3)}svh, 0)`;
+        darkDomeRef.current.style.transform = `translate3d(-50%, ${darkDomeY.toFixed(3)}${vhUnit}, 0)`;
       }
       if (portraitRef.current) {
         portraitRef.current.style.transform = `translate3d(0, ${portraitY.toFixed(2)}px, 0)`;
@@ -411,7 +413,7 @@ export function HeroSection({ onNotify }: HeroSectionProps) {
           -> Fullscreen SOBRE MÍ -> Center Split-Door Curtain -> Proyectos Destacados */}
       <div
         ref={stageRef}
-        className="sticky top-0 h-[100svh] min-h-[600px] w-full bg-[#F2F2F0] text-[#171717] overflow-hidden"
+        className="sticky top-0 h-[100lvh] sm:h-[100svh] min-h-[600px] w-full bg-[#F2F2F0] text-[#171717] overflow-hidden"
       >
         {/* Layer 1: Monumental studio silhouette matching reference scale & headroom */}
         <div
@@ -502,9 +504,9 @@ export function HeroSection({ onNotify }: HeroSectionProps) {
         <div
           ref={lilacRef}
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 -bottom-[18svh] sm:-bottom-[24svh] w-[150vw] sm:w-[140vw] min-w-[780px] sm:min-w-[1200px] h-[52svh] sm:h-[54svh] z-30 will-change-transform"
+          className="pointer-events-none absolute left-1/2 -bottom-[18lvh] sm:-bottom-[24svh] w-[150vw] sm:w-[140vw] min-w-[780px] sm:min-w-[1200px] h-[52lvh] sm:h-[54svh] z-30 will-change-transform"
           style={{
-            transform: 'translate3d(-50%, 0svh, 0)',
+            transform: 'translate3d(-50%, 0lvh, 0)',
             background:
               'radial-gradient(ellipse 58% 58% at 50% 66%, #9333EA 0%, #A855F7 28%, #C084FC 54%, #E9D5FF 78%, rgba(233, 213, 255, 0) 100%)',
             filter: 'blur(38px)',
@@ -517,16 +519,16 @@ export function HeroSection({ onNotify }: HeroSectionProps) {
           ref={darkDomeRef}
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-0 w-[160vw] min-w-[1360px] z-40 will-change-transform"
-          style={{ transform: 'translate3d(-50%, 93svh, 0)' }}
+          style={{ transform: 'translate3d(-50%, 93lvh, 0)' }}
         >
           <div
-            className="w-full h-[64svh] bg-[#141414]"
+            className="w-full h-[64lvh] sm:h-[64svh] bg-[#141414]"
             style={{
               borderRadius: '50% 50% 0 0 / 55% 55% 0 0',
               filter: 'blur(36px)',
             }}
           />
-          <div className="w-full h-[140svh] bg-[#141414] -mt-[32svh]" />
+          <div className="w-full h-[140lvh] sm:h-[140svh] bg-[#141414] -mt-[32lvh] sm:-mt-[32svh]" />
         </div>
 
         {/* Layer 3C: Uniform solid #141414 lock-in layer */}
