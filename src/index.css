@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-studio: #f0f0ee;
+  --color-paper: #f5f5f3;
+  --color-obsidian: #141414;
+  --color-obsidian-soft: #1d1d1f;
+  --color-obsidian-line: #2a2a2d;
+  --color-violet-accent: #a78bfa;
+  --color-violet-deep: #8b5cf6;
+  --color-violet-soft: #c4b5fd;
+  --color-violet-glow: #ddd6fe;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background-color: #111112;
+  color: #141414;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: #c4b5fd;
+  color: #141414;
+}
+
+/* Subtle horizontal marquee for brands divider */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Diagonal Bento-Marquee gallery for Audiovisual & Diseño */
+@keyframes marquee-col-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes marquee-col-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.diagonal-marquee-track {
+  will-change: transform;
+}
+
+.diagonal-marquee-track--up {
+  animation: marquee-col-up var(--marquee-duration, 34s) linear infinite;
+}
+
+.diagonal-marquee-track--down {
+  animation: marquee-col-down var(--marquee-duration, 38s) linear infinite;
+}
+
+.diagonal-marquee-stage:hover .diagonal-marquee-track,
+.diagonal-marquee-stage:focus-within .diagonal-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .diagonal-marquee-track--up,
+  .diagonal-marquee-track--down {
+    animation: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean custom focus ring */
+:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 2px;
+}
+
+/* Hide scrollbars cleanly where appropriate */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
