@@ -123,3 +123,15 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Suppress native iOS/WebKit start-playback icon on decorative background loops */
+.bg-video-no-controls::-webkit-media-controls,
+.bg-video-no-controls::-webkit-media-controls-panel,
+.bg-video-no-controls::-webkit-media-controls-play-button,
+.bg-video-no-controls::-webkit-media-controls-start-playback-button,
+.bg-video-no-controls::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

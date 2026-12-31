@@ -59,6 +59,44 @@ export function HeroSection({ onNotify }: HeroSectionProps) {
   const [activeFolderIdx, setActiveFolderIdx] = useState(0);
   const [imgError, setImgError] = useState(false);
   const [aboutImgError, setAboutImgError] = useState(false);
+  const [aboutVideoPlaying, setAboutVideoPlaying] = useState(false);
+
+  useEffect(() => {
+    const video = expandingImgRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    const tryPlay = () => {
+      if (!video.paused) {
+        setAboutVideoPlaying(true);
+        return;
+      }
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            if (!video.paused) setAboutVideoPlaying(true);
+          })
+          .catch(() => {
+            // Keep static portrait visible if iOS Low Power Mode blocks autoplay
+          });
+      }
+    };
+
+    tryPlay();
+    window.addEventListener('touchstart', tryPlay, { passive: true, once: true });
+    window.addEventListener('pointerdown', tryPlay, { passive: true, once: true });
+    window.addEventListener('scroll', tryPlay, { passive: true, once: true });
+
+    return () => {
+      window.removeEventListener('touchstart', tryPlay);
+      window.removeEventListener('pointerdown', tryPlay);
+      window.removeEventListener('scroll', tryPlay);
+    };
+  }, []);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -623,6 +661,17 @@ export function HeroSection({ onNotify }: HeroSectionProps) {
                 referrerPolicy="no-referrer"
                 className="hidden lg:block absolute inset-0 w-full h-full object-cover object-center scale-110 blur-3xl brightness-[0.38] saturate-[0.85]"
               />
+              {/* Static sharp portrait underneath so iOS Low Power Mode never shows a play icon */}
+              <img
+                src={ABOUT_PHOTO}
+                alt=""
+                aria-hidden="true"
+                referrerPolicy="no-referrer"
+                onError={() => setAboutImgError(true)}
+                className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ${
+                  aboutVideoPlaying ? 'opacity-0' : 'opacity-100'
+                }`}
+              />
               <video
                 ref={expandingImgRef}
                 src={ABOUT_VIDEO}
@@ -631,10 +680,18 @@ export function HeroSection({ onNotify }: HeroSectionProps) {
                 loop
                 muted
                 playsInline
-                preload="metadata"
+                controls={false}
+                preload="auto"
                 disablePictureInPicture
-                onError={() => setAboutImgError(true)}
-                className="relative w-full h-full object-cover object-center will-change-transform"
+                disableRemotePlayback
+                aria-hidden="true"
+                tabIndex={-1}
+                onPlaying={() => setAboutVideoPlaying(true)}
+                onPause={() => setAboutVideoPlaying(false)}
+                onError={() => setAboutVideoPlaying(false)}
+                className={`bg-video-no-controls pointer-events-none select-none relative w-full h-full object-cover object-center will-change-transform transition-opacity duration-500 ${
+                  aboutVideoPlaying ? 'opacity-100' : 'opacity-0'
+                }`}
               />
             </>
           ) : (
